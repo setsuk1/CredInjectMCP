@@ -1,0 +1,175 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Rust: Build",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "build"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$rustc"
+      ]
+    },
+    {
+      "label": "Rust: Test",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "test",
+        "--all-targets"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$rustc"
+      ]
+    },
+    {
+      "label": "Rust: Clippy",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "clippy",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "problemMatcher": [
+        "$rustc"
+      ]
+    },
+    {
+      "label": "Rust: Format",
+      "type": "process",
+      "command": "cargo",
+      "args": [
+        "fmt",
+        "--all"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Credential: 0. Setup (age key + encrypted Store, one step)",
+      "type": "process",
+      "command": "credinject",
+      "windows": {
+        "command": "${env:LOCALAPPDATA}/credinject/bin/credinject.exe"
+      },
+      "detail": "Creates the age key, the shared encrypted Store, the state store and daemon.json in the default locations when missing. Nothing is overwritten.",
+      "args": [
+        "setup"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true,
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Credential: 1. Initialize Store (SOPS + age)",
+      "type": "process",
+      "command": "credinject",
+      "windows": {
+        "command": "${env:LOCALAPPDATA}/credinject/bin/credinject.exe"
+      },
+      "detail": "Uses the default key file; creates the encrypted Store if it does not exist.",
+      "args": [
+        "init"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true,
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Credential: 2. Add interactively (choose fields)",
+      "type": "process",
+      "command": "credinject",
+      "windows": {
+        "command": "${env:LOCALAPPDATA}/credinject/bin/credinject.exe"
+      },
+      "detail": "Choose a preset or enter named fields; secret values are entered in the terminal without echo.",
+      "args": [
+        "add",
+        "--interactive"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true,
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Credential: 3. List names",
+      "type": "process",
+      "command": "credinject",
+      "windows": {
+        "command": "${env:LOCALAPPDATA}/credinject/bin/credinject.exe"
+      },
+      "args": [
+        "list"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true,
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Credential: 4. Edit in VS Code (SOPS)",
+      "type": "process",
+      "command": "credinject",
+      "windows": {
+        "command": "${env:LOCALAPPDATA}/credinject/bin/credinject.exe"
+      },
+      "detail": "Pick the Credential from the numbered list in this terminal. Editor: code --wait when code is on PATH, else the OS default.",
+      "args": [
+        "edit"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true,
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Credential: 5. Remove (numbered picker)",
+      "type": "process",
+      "command": "credinject",
+      "windows": {
+        "command": "${env:LOCALAPPDATA}/credinject/bin/credinject.exe"
+      },
+      "detail": "Choose a Credential from the numbered list, then type its exact name to permanently remove it.",
+      "args": [
+        "remove"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true,
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

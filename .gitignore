@@ -1,0 +1,19 @@
+/target/
+__pycache__/
+/.idea/
+# VS Code workspace configuration is versioned; keep local overrides private.
+.vscode/*.local.json
+.vscode/mcp.json
+.mcp.json
+.env
+.env.*
+identity.txt
+keys.txt
+*.plain.json
+*.plain.yaml
+*.age
+*.key
+*.pem
+*.tmp
+.DS_Store
+

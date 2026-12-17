@@ -1,0 +1,61 @@
+[package]
+name = "credinject"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/setsuk1/CredInjectMCP"
+description = "A local MCP credential injector with pluggable stores"
+# `cargo run` runs the main CLI/MCP binary.
+default-run = "credinject"
+
+# Main CLI and MCP server.
+[[bin]]
+name = "credinject"
+path = "src/main.rs"
+
+# External backend adapter for OpenBao KV v2 (credinject.backend/1).
+[[bin]]
+name = "credinject-openbao"
+path = "src/bin/credinject-openbao.rs"
+
+# Linux root helper started by pkexec for approval prompts (no-op elsewhere).
+[[bin]]
+name = "credinject-approve"
+path = "src/bin/credinject-approve.rs"
+
+[dependencies]
+anyhow = "1"
+async-trait = "0.1"
+base64 = "0.22"
+clap = { version = "4", features = ["derive", "env"] }
+dirs = "6"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "http2"] }
+rmcp = { version = "3.11", features = ["server", "macros", "transport-io"] }
+rpassword = "7"
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+subtle = "2"
+tempfile = "3"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "process", "io-util", "time", "net", "sync", "io-std", "signal", "test-util"] }
+url = "2"
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Security_Cryptography",
+    "Win32_System_Com",
+    "Win32_System_Pipes",
+    "Win32_System_Registry",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
